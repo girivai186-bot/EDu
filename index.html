@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTrack - Student Academic Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main layout: sidebar on the left, page content on the right. -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Sidebar with the logo and navigation links. data-page tells app.js which page to show. -->
+      <div class="brand"><span class="brand-mark">E</span><div><b>EduTrack</b><small>Student Planner</small></div></div>
+      <nav id="navigation">
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="subjects">▤ <span>Subjects</span></button>
+        <button class="nav-link" data-page="routine">▦ <span>Class Routine</span></button>
+        <button class="nav-link" data-page="assignments">☑ <span>Assignments</span></button>
+        <button class="nav-link" data-page="projects">▣ <span>Projects</span></button>
+        <button class="nav-link" data-page="exams">▥ <span>Exam Routine</span></button>
+        <button class="nav-link" data-page="marks">▤ <span>Marks & Results</span></button>
+        <button class="nav-link" data-page="exam-overview">◔ <span>Exam Overview</span></button>
+        <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-note"><span class="online-dot"></span> Saved on this device</div>
+    </aside>
+
+    <!-- Main content area. -->
+    <main class="main">
+      <!-- Top bar: mobile menu button, page title and student name. -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><h1 id="pageHeading">Dashboard</h1><p id="todayLabel"></p></div>
+        <div class="top-user"><span class="avatar" id="avatar">S</span><span id="topStudentName">Student</span></div>
+      </header>
+
+      <div class="page-wrap">
+        <!-- Dashboard page (shown first). -->
+        <section class="page active" id="page-dashboard">
+          <div class="hero">
+            <div><span class="eyebrow">YOUR ACADEMIC SPACE</span><h2 id="welcomeTitle">Welcome to EduTrack 👋</h2><p>Keep your classes, tasks and exams organized in one place.</p></div>
+            <div class="hero-art">🎓</div>
+          </div>
+          <div class="stats">
+            <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>Subjects</p><strong id="statSubjects">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon amber">☑</span><div><p>Pending tasks</p><strong id="statPending">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon violet">▣</span><div><p>Active projects</p><strong id="statProjects">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon green">▥</span><div><p>Upcoming exams</p><strong id="statExams">0</strong></div></article>
+          </div>
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Class schedule</h3><p>Check classes across three days</p></div><button class="text-button" data-go="routine">View routine →</button></div>
+              <div class="day-tabs" role="tablist" aria-label="Class days">
+                <button class="day-tab" data-day-offset="-1">Yesterday</button>
+                <button class="day-tab active" data-day-offset="0">Today</button>
+                <button class="day-tab" data-day-offset="1">Tomorrow</button>
+              </div>
+              <p id="classDayDate" class="day-date"></p>
+              <div id="todayClasses" class="empty">No classes scheduled.</div>
+            </article>
+            <article class="panel"><div class="panel-heading"><div><h3>Upcoming deadlines</h3><p>Assignments and projects</p></div><button class="text-button" data-go="assignments">View tasks →</button></div><div id="dashboardDeadlines" class="empty">No upcoming deadlines.</div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h3>Recent exam marks</h3><p>Your recorded results</p></div><button class="text-button" data-go="marks">View results →</button></div><div id="dashboardMarks" class="empty">No marks entered yet.</div></article>
+        </section>
+
+        <!-- Subjects page. -->
+        <section class="page" id="page-subjects">
+          <div class="section-head"><div><h2>My subjects</h2><p>Add and manage the subjects you study.</p></div><button class="primary" id="addSubject">＋ Add subject</button></div>
+          <div id="subjectsList" class="card-grid"></div>
+        </section>
+
+        <!-- Class routine page. -->
+        <section class="page" id="page-routine">
+          <div class="section-head"><div><h2>Class routine</h2><p>Build and manage your weekly timetable.</p></div><button class="primary" id="addRoutine">＋ Add class</button></div>
+          <article class="panel routine-preview">
+            <div class="panel-heading"><div><h3>Quick class schedule</h3><p>View classes for yesterday, today or tomorrow.</p></div></div>
+            <div class="day-tabs routine-day-tabs" role="tablist" aria-label="Class routine days">
+              <button class="day-tab" data-routine-day-offset="-1" role="tab" aria-selected="false">Yesterday</button>
+              <button class="day-tab active" data-routine-day-offset="0" role="tab" aria-selected="true">Today</button>
+              <button class="day-tab" data-routine-day-offset="1" role="tab" aria-selected="false">Tomorrow</button>
+            </div>
+            <p id="routineDayDate" class="day-date"></p>
+            <div id="routineDayClasses" class="empty">No classes scheduled.</div>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h3>Full weekly timetable</h3><p>Your complete schedule, with edit and delete controls.</p></div></div><div id="routineList" class="table-wrap"></div></article>
+        </section>
+
+        <!-- Assignments page. -->
+        <section class="page" id="page-assignments">
+          <div class="section-head"><div><h2>Assignments</h2><p>Track homework and submission dates.</p></div><button class="primary" id="addAssignment">＋ Add assignment</button></div>
+          <article class="panel"><div id="assignmentsList" class="table-wrap"></div></article>
+        </section>
+
+        <!-- Projects page. -->
+        <section class="page" id="page-projects">
+          <div class="section-head"><div><h2>Projects</h2><p>Keep track of project work and deadlines.</p></div><button class="primary" id="addProject">＋ Add project</button></div>
+          <div id="projectsList" class="card-grid"></div>
+        </section>
+
+        <!-- Exam routine page. -->
+        <section class="page" id="page-exams">
+          <div class="section-head"><div><h2>Exam routine</h2><p>Schedule mid-term, pre-board and final exams.</p></div><button class="primary" id="addExam">＋ Add exam</button></div>
+          <article class="panel"><div id="examsList" class="table-wrap"></div></article>
+        </section>
+
+        <!-- Marks and results page. -->
+        <section class="page" id="page-marks">
+          <div class="section-head"><div><h2>Marks & results</h2><p>Record marks and review your performance.</p></div><button class="primary" id="addMark">＋ Add marks</button></div>
+          <div id="marksList" class="term-sections"></div>
+        </section>
+
+        <!-- Separate exam overview page with the marks distribution pie chart. -->
+        <section class="page" id="page-exam-overview">
+          <div class="section-head"><div><h2>Exam Overview</h2><p>See your overall exam performance at a glance.</p></div></div>
+          <div class="stats result-stats">
+            <article class="stat-card"><span class="stat-icon blue">Σ</span><div><p>Obtained marks</p><strong id="totalObtained">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon green">％</span><div><p>Overall percentage</p><strong id="overallPercentage">0%</strong></div></article>
+          </div>
+          <article class="panel marks-overview">
+            <div class="panel-heading"><div><h3>Performance overview</h3><p>Obtained marks compared with marks available</p></div></div>
+            <div class="chart-layout">
+              <div id="marksPie" class="pie-chart" role="img" aria-label="Marks overview pie chart"><span id="piePercent">0%</span></div>
+              <div class="chart-legend"><p><span class="legend-dot obtained-dot"></span><b>Obtained marks</b><strong id="pieObtained">0</strong></p><p><span class="legend-dot remaining-dot"></span><b>Remaining marks</b><strong id="pieRemaining">0</strong></p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Settings page: student profile and data controls. -->
+        <section class="page" id="page-settings">
+          <div class="section-head"><div><h2>Settings</h2><p>Personalize your student planner.</p></div></div>
+          <article class="panel settings-panel">
+            <form id="profileForm" class="form-grid">
+              <label>Student name<input id="studentName" type="text" placeholder="Enter your name"></label>
+              <label>School / college name<input id="institutionName" type="text" placeholder="Enter institution name"></label>
+              <label>Education level<select id="studentLevel"><option value="">Select level</option><option>School</option><option>College</option></select></label>
+              <div class="form-actions"><button class="primary" type="submit">Save profile</button></div>
+            </form>
+            <div class="storage-info"><span class="online-dot"></span><div><b>Local device storage</b><p>Your data is stored in this browser on this device. It is not synced to other devices.</p></div></div>
+            <button class="danger" id="clearData">Delete all my EduTrack data</button>
+          </article>
+        </section>
+      </div>
+      <footer>EduTrack · Your studies, organized.</footer>
+    </main>
+  </div>
+
+  <!-- Popup dialog for adding and editing items. Its fields are filled in by js/app.js. -->
+  <dialog id="entryDialog">
+    <form id="entryForm" method="dialog">
+      <div class="dialog-head"><h2 id="dialogTitle">Add item</h2><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <div id="formFields" class="form-grid"></div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button type="submit" class="primary">Save</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- JavaScript files. Order matters: storage.js loads first because the other files use its functions. -->
+  <script src="js/storage.js"></script>
+  <script src="js/subjects.js"></script>
+  <script src="js/routine.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/exams.js"></script>
+  <script src="js/marks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
